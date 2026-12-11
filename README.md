@@ -26,7 +26,9 @@ VM environment.
   - [4. Install Zephyr SDK](#4-install-zephyr-sdk)
   - [5. Initialize West and Fetch Dependencies](#5-initialize-west-and-fetch-dependencies)
   - [6. Export Zephyr Environment](#6-export-zephyr-environment)
+
 - [Build Commands](#build-commands)
+
 - [Build Script](#build-script)
 
 - [Arch Linux](#arch-linux)
@@ -145,7 +147,7 @@ What each options do:
 - `-p always`: Performs a pristine build by cleaning previous build artifacts
   first. This helps avoid stale-cache issues when changing configs, shields, or
   board definitions. (**_You can remove this options is you only change keymaps
-  file. Which sill reduce build time._**)
+  file. Which will reduce build time._**)
 
 - `-b nice_nano_v2`: Targets the nice!nano v2 microcontroller board.
 
