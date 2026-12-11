@@ -34,7 +34,7 @@ build_target() {
     local board="$3"
 
     local clean_opt=()
-    if [ "$build_clean" = true ]; then
+    if [[ "$build_clean" == true ]]; then
         clean_opt=(-p always)
     fi
 
@@ -53,30 +53,30 @@ build_target() {
 build_target build/left "$shield_left" "$board"
 build_target build/right "$shield_right" "$board"
 
-if [ "$build_reset" = true ]; then
+if [[ "$build_reset" == true ]]; then
     build_target build/settings_reset settings_reset "$board"
 fi
 
 mkdir -p output/bak
 
-# backup to bak/
-[ -f output/"$shield_left".uf2 ] &&
-    mv output/"$shield_left".uf2 output/bak
+# backup previous builds to directory: bak
+[[ -f "output/$shield_left.uf2" ]] &&
+    mv "output/$shield_left.uf2" output/bak
 
-[ -f output/"$shield_right".uf2 ] &&
-    mv output/"$shield_right".uf2 output/bak
+[[ -f "output/$shield_right.uf2" ]] &&
+    mv "output/$shield_right.uf2" output/bak
 
-[ -f output/settings_reset.uf2 ] &&
+[[ -f output/settings_reset.uf2 ]] &&
     mv output/settings_reset.uf2 output/bak
 
-# copy the built uf2 to output/
-[ -f build/left/zephyr/zmk.uf2 ] &&
-    cp build/left/zephyr/zmk.uf2 output/"$shield_left".uf2
+# copy newly built uf2 files to directory: output
+[[ -f build/left/zephyr/zmk.uf2 ]] &&
+    cp build/left/zephyr/zmk.uf2 "output/$shield_left.uf2"
 
-[ -f build/right/zephyr/zmk.uf2 ] &&
-    cp build/right/zephyr/zmk.uf2 output/"$shield_right".uf2
+[[ -f build/right/zephyr/zmk.uf2 ]] &&
+    cp build/right/zephyr/zmk.uf2 "output/$shield_right.uf2"
 
-[[ "$build_reset" = true && -f build/settings_reset/zephyr/zmk.uf2 ]] &&
+[[ "$build_reset" == true && -f build/settings_reset/zephyr/zmk.uf2 ]] &&
     cp build/settings_reset/zephyr/zmk.uf2 output/settings_reset.uf2
 
 echo -e "\n----------------------------------------------"
@@ -86,16 +86,19 @@ echo -e "\n----------------------------------------------\n"
 
 read -rp 'Open output directory with finder? [Y/n]: ' answer
 if [[ -z "${answer,,}" || "${answer,,}" == 'y' ]]; then
-    if command -v nautilus &>/dev/null; then
+    if command -v dolphin &>/dev/null; then
+        dolphin ./output &
+    elif command -v nautilus &>/dev/null; then
         nautilus ./output &
+    elif command -v nemo &>/dev/null; then
+        nemo ./output &
     elif command -v thunar &>/dev/null; then
         thunar ./output &
-    elif command -v dolphin &>/dev/null; then
-        dolphin ./output &
     elif command -v xdg-open &>/dev/null; then
         xdg-open ./output &
     elif command -v open &>/dev/null; then
-        open ./output # macOS fallback
+        # macOS
+        open ./output
     else
         echo "No file manager found. Output is at: $(realpath ./output)"
     fi
