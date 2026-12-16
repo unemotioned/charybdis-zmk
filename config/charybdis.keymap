@@ -9,14 +9,14 @@
 #include <dt-bindings/zmk/keys.h>
 
 &lt {
-    tapping-term-ms = <180>;
+    tapping-term-ms = <130>;
     quick-tap-ms = <170>;
     flavor = "hold-preferred";
 };
 
 &mt {
     tapping-term-ms = <180>;
-    quick-tap-ms = <170>;
+    quick-tap-ms = <130>;
 };
 
 //  0 <- right half center thumb key
