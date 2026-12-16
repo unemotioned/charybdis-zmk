@@ -15,8 +15,8 @@
 };
 
 &mt {
-    tapping-term-ms = <180>;
-    quick-tap-ms = <130>;
+    tapping-term-ms = <130>;
+    quick-tap-ms = <170>;
 };
 
 //  0 <- right half center thumb key
