@@ -47,12 +47,6 @@
             layers = <0>;
         };
 
-        mac_undo {
-            bindings = <&kp LG(Z)>;
-            key-positions = <37 38>;
-            layers = <0>;
-        };
-
         win_cut {
             bindings = <&kp LC(X)>;
             key-positions = <38 40>;
