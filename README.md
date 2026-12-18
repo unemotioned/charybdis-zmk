@@ -21,9 +21,9 @@ Build time comparison:
 ## Table of contents
 
 - [1. Install dependencies](#1-install-dependencies)
-- [2. Setup zephyr SDK](#2-setup-zephyr-sdk)
-- [3. Create python virtual environment](#3-create-python-virtual-environment)
-- [4. Install west](#4-install-west)
+- [2. Setup Zephyr SDK](#2-setup-zephyr-sdk)
+- [3. Create Python virtual environment](#3-create-python-virtual-environment)
+- [4. Install West](#4-install-west)
   - [Initialize workspace](#initialize-workspace)
 - [5. Build script](#5-build-script)
   - [Build options](#build-options)
@@ -52,7 +52,7 @@ sudo pacman -Syu cmake ninja gperf python ccache qemu dtc wget openocd llvm base
 
 ---
 
-## 2. Setup zephyr SDK
+## 2. Setup Zephyr SDK
 
 - [Zephyr SDK releases](https://github.com/zephyrproject-rtos/sdk-ng/releases)
 
@@ -88,7 +88,7 @@ rm ~/zephyr-sdk-0.17.0_linux-x86_64.tar.xz
 
 ---
 
-## 3. Create python virtual environment
+## 3. Create Python virtual environment
 
 Create a Python virtual environment for ZMK development.
 
@@ -103,7 +103,7 @@ source ~/venv/zmk/bin/activate
 
 ---
 
-## 4. Install west
+## 4. Install West
 
 ```sh
 # Update pip itself
@@ -234,7 +234,7 @@ Remove `build` directory and then try running `build.sh` again.
 
 ### `Invalid SHIELD;`
 
-If you have the `board/` outside `config/` then west will not find it and fail
+If you have the `board/` outside `config/` then West will not find it and fail
 at build time.
 
 - Move `board/` under `config/` or ...
