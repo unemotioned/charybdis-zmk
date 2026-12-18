@@ -59,7 +59,7 @@ sudo pacman -Syu cmake ninja gperf python ccache qemu dtc wget openocd llvm base
 **macOS (Apple Silicon)**:
 
 ```sh
-cd "$HOME"
+cd ~
 
 wget https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.17.0/zephyr-sdk-0.17.0_macos-aarch64.tar.xz
 
@@ -68,13 +68,13 @@ tar -xf zephyr-sdk-0.17.0_macos-aarch64.tar.xz
 cd zephyr-sdk-0.17.0
 ./setup.sh
 
-rm "$HOME/zephyr-sdk-0.17.0_macos-aarch64.tar.xz"
+rm ~/zephyr-sdk-0.17.0_macos-aarch64.tar.xz
 ```
 
 **Arch Linux (x86_64)**
 
 ```sh
-cd "$HOME"
+cd ~
 
 wget https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v0.17.0/zephyr-sdk-0.17.0_linux-x86_64.tar.xz
 
@@ -83,7 +83,7 @@ tar -xf zephyr-sdk-0.17.0_linux-x86_64.tar.xz
 cd zephyr-sdk-0.17.0
 ./setup.sh
 
-rm "$HOME/zephyr-sdk-0.17.0_linux-x86_64.tar.xz"
+rm ~/zephyr-sdk-0.17.0_linux-x86_64.tar.xz
 ```
 
 ---
@@ -93,12 +93,12 @@ rm "$HOME/zephyr-sdk-0.17.0_linux-x86_64.tar.xz"
 Create a Python virtual environment for ZMK development.
 
 ```sh
-mkdir -p "$HOME/venv"
+mkdir -p ~/venv
 
 python3 -m venv "$HOME/venv/zmk"
 
 # Activate the virtual environment
-source "$HOME/venv/zmk/bin/activate"
+source ~/venv/zmk/bin/activate
 ```
 
 ---
