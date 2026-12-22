@@ -1,28 +1,37 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# TODO: Move this script into separate repository and add it as submodule
+
+# TODO: Activate reset and clean by arguments when running the script
 build_reset=false
 build_clean=false
 
-# NOTE: Change the keyboard names, controller type and etc from here.
-shield_left='charybdis_left'
-shield_right='charybdis_right'
-board='nice_nano_v2'
+# TODO: Get shield names and board name by parsing `build.yaml` with `yq`
+readonly shield_left='charybdis_left'
+readonly shield_right='charybdis_right'
+readonly board='nice_nano_v2'
 
-venv_dir="$HOME/venv/zmk"
+# TODO: Consider changing it to .venv/zmk
+readonly venv_dir="$HOME/venv/zmk"
 
 # absolute path to script's directory not where you ran it
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$SCRIPT_DIR"
 
-# activate python venv
+# activate Python virtual environment
+if [[ ! -f "$venv_dir/bin/activate" ]]; then
+    printf 'Error: Python virtual environment not found: %s\n' "$venv_dir" >&2
+    exit 1
+fi
+
 source "$venv_dir/bin/activate"
 
-# export Zephyr SDK env var
+# export Zephyr SDK environment variables
 export ZEPHYR_TOOLCHAIN_VARIANT=zephyr
-export ZEPHYR_SDK_INSTALL_DIR=$HOME/zephyr-sdk-0.17.0
+export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-0.17.0"
 
-# make sure west to use repo dir
+# make sure West to use repository directory
 cd "$ROOT_DIR"
 
 # start timer
@@ -34,7 +43,7 @@ build_target() {
     local board="$3"
 
     local clean_opt=()
-    if [[ "$build_clean" == true ]]; then
+    if "$build_clean"; then
         clean_opt=(-p always)
     fi
 
@@ -53,7 +62,7 @@ build_target() {
 build_target build/left "$shield_left" "$board"
 build_target build/right "$shield_right" "$board"
 
-if [[ "$build_reset" == true ]]; then
+if "$build_reset"; then
     build_target build/settings_reset settings_reset "$board"
 fi
 
@@ -79,12 +88,14 @@ mkdir -p output/bak
 [[ "$build_reset" == true && -f build/settings_reset/zephyr/zmk.uf2 ]] &&
     cp build/settings_reset/zephyr/zmk.uf2 output/settings_reset.uf2
 
-echo -e "\n----------------------------------------------"
-echo -e "\n Build done. (took ${SECONDS}s)"
-echo -e "\n uf2 files are copied to the output directory."
-echo -e "\n----------------------------------------------\n"
+clear -x || true
+printf "\n%s\n" "-----------------------------------------------"
+printf "%s\n" "Build complete! (Took ${SECONDS}s)"
+printf "%s\n" "UF2 files are copied to the \"output\" directory."
+printf "%s\n\n" "-----------------------------------------------"
 
-read -rp 'Open output directory with finder? [Y/n]: ' answer
+read -rp 'Open output directory with file explorer? [Y/n]: ' answer
+
 if [[ -z "${answer,,}" || "${answer,,}" == 'y' ]]; then
     if command -v dolphin &>/dev/null; then
         dolphin ./output &
@@ -100,6 +111,6 @@ if [[ -z "${answer,,}" || "${answer,,}" == 'y' ]]; then
         # macOS
         open ./output
     else
-        echo "No file manager found. Output is at: $(realpath ./output)"
+        printf 'No file explorer found. Output is at: %s\n' "$(realpath ./output)"
     fi
 fi
