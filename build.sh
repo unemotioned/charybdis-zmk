@@ -8,34 +8,28 @@ build_reset=false
 build_clean=false
 
 # TODO: Get shield names and board name by parsing `build.yaml` with `yq`
-readonly shield_left='charybdis_left'
-readonly shield_right='charybdis_right'
-readonly board='nice_nano_v2'
+shield_left='charybdis_left'
+shield_right='charybdis_right'
+board='nice_nano_v2'
 
-# TODO: Consider changing it to .venv/zmk
-readonly venv_dir="$HOME/venv/zmk"
+# Export Zephyr SDK environment variables
+export ZEPHYR_TOOLCHAIN_VARIANT=zephyr
+export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-0.17.0"
 
-# absolute path to script's directory not where you ran it
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-ROOT_DIR="$SCRIPT_DIR"
-
-# activate Python virtual environment
+venv_dir="$HOME/venv/zmk"
+# Activate Python virtual environment
 if [[ ! -f "$venv_dir/bin/activate" ]]; then
     printf 'Error: Python virtual environment not found: %s\n' "$venv_dir" >&2
     exit 1
 fi
-
+# shellcheck disable=SC1091
 source "$venv_dir/bin/activate"
 
-# export Zephyr SDK environment variables
-export ZEPHYR_TOOLCHAIN_VARIANT=zephyr
-export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-0.17.0"
-
-# make sure West to use repository directory
+# Absolute path to script's directory not where you ran it
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$SCRIPT_DIR"
+# Make sure West to use repository directory
 cd "$ROOT_DIR"
-
-# start timer
-SECONDS=0
 
 build_target() {
     local build_dir="$1"
@@ -59,6 +53,9 @@ build_target() {
         -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 }
 
+# Start timer
+SECONDS=0
+
 build_target build/left "$shield_left" "$board"
 build_target build/right "$shield_right" "$board"
 
@@ -66,9 +63,12 @@ if "$build_reset"; then
     build_target build/settings_reset settings_reset "$board"
 fi
 
+# Record time
+time_taken=${SECONDS}
+
 mkdir -p output/bak
 
-# backup previous builds to directory: bak
+# Backup previous builds to directory: bak
 [[ -f "output/$shield_left.uf2" ]] &&
     mv "output/$shield_left.uf2" output/bak
 
@@ -78,7 +78,7 @@ mkdir -p output/bak
 [[ -f output/settings_reset.uf2 ]] &&
     mv output/settings_reset.uf2 output/bak
 
-# copy newly built uf2 files to directory: output
+# Copy newly built UF2 files to directory: output
 [[ -f build/left/zephyr/zmk.uf2 ]] &&
     cp build/left/zephyr/zmk.uf2 "output/$shield_left.uf2"
 
@@ -90,7 +90,7 @@ mkdir -p output/bak
 
 clear -x || true
 printf "\n%s\n" "-----------------------------------------------"
-printf "%s\n" "Build complete! (Took ${SECONDS}s)"
+printf "%s\n" "Build complete! (Took ${time_taken}s)"
 printf "%s\n" "UF2 files are copied to the \"output\" directory."
 printf "%s\n\n" "-----------------------------------------------"
 
