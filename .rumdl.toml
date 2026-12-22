@@ -1,0 +1,13 @@
+# line-length
+[MD013]
+reflow = true
+reflow-mode = "normalize"
+
+# no-inline-html
+[MD033]
+enabled = false
+
+# table-format
+[MD060]
+enabled = true
+style = "aligned"

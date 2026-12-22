@@ -12,11 +12,12 @@ Build time comparison:
 | GitHub Actions       | ~2 minutes      | 1x             |
 | Local (Apple M1 Pro) | **~12 seconds** | **10x faster** |
 
-**GitHub Actions** are significantly slower because it runs on fresh VM every time.
+**GitHub Actions** are significantly slower because it runs on fresh VM every
+time.
 
 > [!NOTE]
-> This `README.md` is for instructions only - you do **_NOT_** need to clone this
-> repository.
+> This `README.md` is for instructions only - you do **_NOT_** need to clone
+> this repository.
 
 ## Table of contents
 
@@ -136,8 +137,8 @@ west zephyr-export
 ```
 
 > [!TIP]
-> These commands will create `.west`, `build`, `modules`, `output`,
-> `zephyr` and `zmk` directories, which you should add to `.gitignore`.
+> These commands will create `.west`, `build`, `modules`, `output`, `zephyr` and
+> `zmk` directories, which you should add to `.gitignore`.
 
 ---
 
@@ -205,8 +206,9 @@ The default target board in this configuration is `nice_nano_v2`.
 
 ### Building with display
 
-For keyboards using the [nice!view display](https://nicekeyboards.com/nice-view/),
-modify the shield configuration in the build script.
+For keyboards using the
+[nice!view display](https://nicekeyboards.com/nice-view/), modify the shield
+configuration in the build script.
 
 For a standard nice!view configuration:
 
