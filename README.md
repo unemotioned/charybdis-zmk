@@ -42,13 +42,13 @@ Build time comparison:
 **macOS (Apple Silicon)**:
 
 ```sh
-brew install cmake ninja gperf python3 ccache qemu dtc wget openocd llvm
+brew install cmake ninja gperf python3 ccache qemu dtc wget openocd llvm yq
 ```
 
 **Arch Linux**:
 
 ```sh
-sudo pacman -Syu cmake ninja gperf python ccache qemu dtc wget openocd llvm base-devel
+sudo pacman -Syu cmake ninja gperf python ccache qemu dtc wget openocd llvm base-devel yq
 ```
 
 ---
@@ -152,10 +152,6 @@ curl -fLO https://raw.githubusercontent.com/unemotioned/charybdis-zmk/main/build
 chmod +x build.sh
 ```
 
-> [!IMPORTANT]
-> Open `build.sh` and change the values of `shield_left`, `shield_right` and
-> `board` to fit your keyboard.
-
 Execute the build script:
 
 ```sh
@@ -176,13 +172,14 @@ Execute the build script:
 
 The script performs the following operations:
 
-1. Activates the Python virtual environment.
-2. Sources the Zephyr SDK environment.
-3. Builds the left and right keyboard halves.
-4. Builds the settings-reset firmware when enabled.
-5. Backs up previously generated firmware files to `output/bak/`.
-6. Copies the generated UF2 files into `output/`.
-7. Optionally opens the output directory.
+1. Parse `build.yaml` with `yq` to get **Board** and **Shield** names.
+2. Activates the Python virtual environment.
+3. Sources the Zephyr SDK environment.
+4. Builds the left and right keyboard halves.
+5. Builds the settings-reset firmware when enabled.
+6. Backs up previously generated firmware files to `output/bak/`.
+7. Copies the generated UF2 files into `output/`.
+8. Optionally opens the output directory.
 
 > [!TIP]
 > Add `output` directory to `.gitignore`.
