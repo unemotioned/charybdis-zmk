@@ -3,14 +3,32 @@ set -euo pipefail
 
 # TODO: Move this script into separate repository and add it as submodule
 
-# TODO: Activate reset and clean by arguments when running the script
+# Parse arguments
 build_reset=false
 build_clean=false
+while getopts "rc" opts; do
+    case "$opts" in
+    r)
+        build_reset=true
+        ;;
+    c)
+        build_clean=true
+        ;;
+    *)
+        break
+        ;;
+    esac
+done
 
-# TODO: Get shield names and board name by parsing `build.yaml` with `yq`
-shield_left='charybdis_left'
-shield_right='charybdis_right'
-board='nice_nano_v2'
+# Parse build.yaml to get board and shield names
+if command -v yq &>/dev/null; then
+    shield_left=$(yq '.include[] | select(.shield == "*_left") | .shield' build.yaml)
+    shield_right=$(yq '.include[] | select(.shield == "*_right") | .shield' build.yaml)
+    board=$(yq '.include[] | select(.shield == "*_left") | .board' build.yaml)
+else
+    printf "ERROR: Install package \`yq\` to parse the build.yaml\n"
+    exit 1
+fi
 
 # Export Zephyr SDK environment variables
 export ZEPHYR_TOOLCHAIN_VARIANT=zephyr

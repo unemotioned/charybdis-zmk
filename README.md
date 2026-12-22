@@ -26,6 +26,7 @@ Build time comparison:
 - [4. Install West](#4-install-west)
   - [Initialize workspace](#initialize-workspace)
 - [5. Build script](#5-build-script)
+  - [Arguments](#arguments)
   - [Build options](#build-options)
   - [Building with display](#building-with-display)
   - [Generated firmware files](#generated-firmware-files)
@@ -160,6 +161,18 @@ Execute the build script:
 ```sh
 ./build.sh
 ```
+
+### Arguments
+
+```sh
+./build.sh -r -c
+
+# or
+./build.sh -rc
+```
+
+- `-r`: Build reset file
+- `-c`: Perform clean build
 
 The script performs the following operations:
 
