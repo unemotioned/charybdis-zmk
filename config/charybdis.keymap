@@ -120,6 +120,8 @@
             #binding-cells = <0>;
             bindings = <&kp B &kp L &kp A &kp C &kp K &kp E &kp A &kp G &kp L &kp E &kp N1 &kp N0 &kp AT &kp I &kp C &kp L &kp O &kp U &kp D &kp DOT &kp C &kp O &kp M>;
             label = "MY_EMAIL";
+            wait-ms = <5>;
+            tap-ms = <5>;
         };
 
         my_alias: my_alias {
