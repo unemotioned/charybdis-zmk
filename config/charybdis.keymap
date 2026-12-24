@@ -120,8 +120,8 @@
             #binding-cells = <0>;
             bindings = <&kp B &kp L &kp A &kp C &kp K &kp E &kp A &kp G &kp L &kp E &kp N1 &kp N0 &kp AT &kp I &kp C &kp L &kp O &kp U &kp D &kp DOT &kp C &kp O &kp M>;
             label = "MY_EMAIL";
-            wait-ms = <5>;
-            tap-ms = <5>;
+            wait-ms = <1>;
+            tap-ms = <1>;
         };
 
         my_alias: my_alias {
@@ -129,22 +129,17 @@
             #binding-cells = <0>;
             bindings = <&kp LS(U) &kp N &kp LS(E) &kp M &kp O &kp T &kp I &kp O &kp N &kp E &kp LS(D)>;
             label = "MY_ALIAS";
+            wait-ms = <1>;
+            tap-ms = <1>;
         };
 
-        // Change YouTube playback speed after entering input mode of Vimium
-
-        youtube_speed_down: youtube_speed_down {
+        syusyuk: syusyuk {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp I &kp LT &kp LT &kp LT &kp LT &kp ESC>;
-            label = "YOUTUBE_SPEED_DOWN";
-        };
-
-        youtube_speed_up: youtube_speed_up {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp I &kp GT &kp GT &kp GT &kp GT &kp ESC>;
-            label = "YOUTUBE_SPEED_UP";
+            bindings = <&kp T &kp B &kp T &kp B &kp R>;
+            label = "SYUSYUK";
+            wait-ms = <1>;
+            tap-ms = <1>;
         };
 
         center_window: center_window {
@@ -154,11 +149,22 @@
             label = "CENTER_WINDOW";
         };
 
-        syusyuk: syusyuk {
+        youtube_speed_down: youtube_speed_down {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp T &kp B &kp T &kp B &kp R>;
-            label = "SYUSYUK";
+            bindings = <&kp I &kp LT &kp LT &kp LT &kp LT &kp ESC>;
+            label = "YOUTUBE_SPEED_DOWN";
+            wait-ms = <1>;
+            tap-ms = <1>;
+        };
+
+        youtube_speed_up: youtube_speed_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp I &kp GT &kp GT &kp GT &kp GT &kp ESC>;
+            label = "YOUTUBE_SPEED_UP";
+            wait-ms = <1>;
+            tap-ms = <1>;
         };
     };
 
